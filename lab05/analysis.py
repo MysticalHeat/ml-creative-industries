@@ -41,8 +41,14 @@ def quarter(value):
 
 def find_csv():
     external = os.environ.get('KAIZEN_CSV')
-    paths = ([Path(external).expanduser()] if external else []) + [ROOT / 'data/kaizen_v1.csv', ROOT / 'kaizen_v1.csv']
-    return next((p for p in paths if p.is_file()), None) or (_ for _ in ()).throw(FileNotFoundError('CSV не найден: задайте KAIZEN_CSV или положите согласованный файл в data/kaizen_v1.csv.'))
+    paths = [ROOT / 'data/kaizen_v1.csv', ROOT / 'kaizen_v1.csv']
+    if external:
+        paths.insert(0, Path(external).expanduser())
+    for path in paths:
+        if path.is_file():
+            return path
+    checked_paths = ', '.join(str(path) for path in paths)
+    raise FileNotFoundError(f'CSV не найден. Проверены: {checked_paths}. Задайте KAIZEN_CSV.')
 
 def key_check(rows, field, split_field='split'):
     if not rows or field not in rows[0]:
@@ -87,6 +93,7 @@ def run():
     train = parts['train']
     counts = Counter(tuple(r[k] for k in FIELDS) for r in rows)
     qs = sorted(periods['train'], key=quarter)
+    train_quarter_rates = [rate([r for r in train if r['quarter'] == q]) for q in qs]
     OUT.mkdir(exist_ok=True); FIG.mkdir(exist_ok=True)
     checks = [
         ('строк',str(len(rows))), ('пустые обязательные поля',str(sum(not r[k] for r in rows for k in FIELDS))),
@@ -117,7 +124,7 @@ def run():
     plot('02_quarters.png','Train: объём по кварталам',qs,[sum(r['quarter']==q for r in train) for q in qs])
     plot('03_target.png','Train: целевая метка',['0 — нет','1 — да'],[sum(r['implemented_90d']==v for r in train) for v in ('0','1')])
     plot('04_effect.png','Train: заполненность эффекта',['0 — пусто','1 — заполнено'],[sum(r['effect_declared']==v for r in train) for v in ('0','1')])
-    plot('05_quarter_rate.png','Train: доля реализации по кварталам',qs,[rate([r for r in train if r['quarter']==q]) for q in qs],True)
+    plot('05_quarter_rate.png','Train: доля реализации по кварталам',qs,train_quarter_rates,True)
     plot('06_effect_rate.png','Train: доля реализации по заполненности',['0 — пусто','1 — заполнено'],[rate([r for r in train if r['effect_declared']==v]) for v in ('0','1')],True)
     fig,ax=plt.subplots(figsize=(9,4.5)); x=range(len(qs)); width=.35
     for e,shift,label in [('0',-width/2,'0 — пусто'),('1',width/2,'1 — заполнено')]:
@@ -147,6 +154,8 @@ def run():
 | Часть | Строк | Класс 1 | Доля класса 1 | Фактические кварталы |
 |---|---:|---:|---:|---|
 {table}
+
+Доля класса 1 в кварталах train: от {min(train_quarter_rates):.1f}% до {max(train_quarter_rates):.1f}%.
 
 Метка 1 означает регистрацию реализации в дни 0–90 включительно; 0 — отсутствие регистрации в этот срок при полном окне по правилам подготовки. Дата экспорта, задержки регистрации и полнота окна по текущему CSV не проверяются. Последняя дата подачи использовалась как консервативная отсечка, а не подтверждённая дата экспорта. Хеш CSV совпадает с файлом в локальном архиве ЛР6; фактическая отправка и состав отправки через портал не проверены.
 
