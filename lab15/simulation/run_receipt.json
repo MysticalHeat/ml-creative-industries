@@ -1,0 +1,809 @@
+{
+  "kind": "offline synthetic CLI technical receipt; not user research",
+  "demo": "A13-alpha-2.0/demo.py",
+  "scenarios": {
+    "S1": {
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "new",
+            "case-01",
+            "--evidence",
+            "enough"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Сведения отмечены как достаточные"
+            },
+            "route": "expert_action",
+            "final_class": null
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "act",
+            "case-01",
+            "confirm",
+            "--reason",
+            "synthetic confirm"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Сведения отмечены как достаточные"
+            },
+            "route": "expert_action",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "confirm",
+                "reason": "synthetic confirm",
+                "result_class": 0,
+                "status": "recorded",
+                "recipient_role": null,
+                "next_step": null,
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:13.458449+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "show",
+            "case-01"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Сведения отмечены как достаточные"
+            },
+            "route": "expert_action",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "confirm",
+                "reason": "synthetic confirm",
+                "result_class": 0,
+                "status": "recorded",
+                "recipient_role": null,
+                "next_step": null,
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:13.458449+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    "S2": {
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "new",
+            "case-01",
+            "--evidence",
+            "enough"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Сведения отмечены как достаточные"
+            },
+            "route": "expert_action",
+            "final_class": null
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "act",
+            "case-01",
+            "correct",
+            "--reason",
+            "synthetic correction",
+            "--class",
+            "1"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Сведения отмечены как достаточные"
+            },
+            "route": "expert_action",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "correct",
+                "reason": "synthetic correction",
+                "result_class": 1,
+                "status": "recorded",
+                "recipient_role": null,
+                "next_step": null,
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:13.647508+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "show",
+            "case-01"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Сведения отмечены как достаточные"
+            },
+            "route": "expert_action",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "correct",
+                "reason": "synthetic correction",
+                "result_class": 1,
+                "status": "recorded",
+                "recipient_role": null,
+                "next_step": null,
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:13.647508+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    "S3": {
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "new",
+            "case-01",
+            "--evidence",
+            "insufficient"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "insufficient"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Недостаточно сведений"
+            },
+            "route": "manual_review",
+            "final_class": null
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "act",
+            "case-01",
+            "confirm",
+            "--reason",
+            "synthetic attempt"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": null,
+          "stdout_text": "",
+          "stderr": "Ошибка: действие не подтверждено: Нет оснований для класса: доступна только ручная проверка\n"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "act",
+            "case-01",
+            "review",
+            "--reason",
+            "synthetic review",
+            "--recipient",
+            "conditional reviewer",
+            "--next-step",
+            "review synthetic case"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "insufficient"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Недостаточно сведений"
+            },
+            "route": "manual_review",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "review",
+                "reason": "synthetic review",
+                "result_class": null,
+                "status": "pending_review",
+                "recipient_role": "conditional reviewer",
+                "next_step": "review synthetic case",
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:13.866687+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "show",
+            "case-01"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "insufficient"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "ok",
+              "model_id": "baseline-lr07-kaizen-v1",
+              "prediction": {
+                "target": "implemented_90d",
+                "class": 0
+              },
+              "limitations": [
+                "demo_only",
+                "constant_prediction",
+                "not_for_automatic_decisions"
+              ]
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Недостаточно сведений"
+            },
+            "route": "manual_review",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "review",
+                "reason": "synthetic review",
+                "result_class": null,
+                "status": "pending_review",
+                "recipient_role": "conditional reviewer",
+                "next_step": "review synthetic case",
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:13.866687+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    "S4": {
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "new",
+            "case-01",
+            "--evidence",
+            "enough",
+            "--simulate-model-error"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "error",
+              "error": {
+                "code": "model_unavailable",
+                "message": "Модель недоступна; рассмотрите заявку вручную."
+              }
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Модель недоступна"
+            },
+            "route": "manual_review",
+            "final_class": null
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "act",
+            "case-01",
+            "confirm",
+            "--reason",
+            "synthetic attempt"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": null,
+          "stdout_text": "",
+          "stderr": "Ошибка: действие не подтверждено: Нет оснований для класса: доступна только ручная проверка\n"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "act",
+            "case-01",
+            "correct",
+            "--reason",
+            "synthetic attempt",
+            "--class",
+            "1"
+          ],
+          "expected_exit": 2,
+          "actual_exit": 2,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": null,
+          "stdout_text": "",
+          "stderr": "Ошибка: действие не подтверждено: Нет оснований для класса: доступна только ручная проверка\n"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "act",
+            "case-01",
+            "review",
+            "--reason",
+            "synthetic review",
+            "--recipient",
+            "conditional reviewer",
+            "--next-step",
+            "review synthetic case"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "error",
+              "error": {
+                "code": "model_unavailable",
+                "message": "Модель недоступна; рассмотрите заявку вручную."
+              }
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Модель недоступна"
+            },
+            "route": "manual_review",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "review",
+                "reason": "synthetic review",
+                "result_class": null,
+                "status": "pending_review",
+                "recipient_role": "conditional reviewer",
+                "next_step": "review synthetic case",
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:14.137120+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "demo.py",
+            "--db",
+            "<TEMP>/history.sqlite3",
+            "show",
+            "case-01"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "exit_matches": true,
+          "output_matches": true,
+          "stdout_json": {
+            "version": "A13-alpha-2.0",
+            "request": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "evidence": "enough"
+            },
+            "model": {
+              "schema_version": "1.0",
+              "request_id": "case-01",
+              "status": "error",
+              "error": {
+                "code": "model_unavailable",
+                "message": "Модель недоступна; рассмотрите заявку вручную."
+              }
+            },
+            "knowledge": {
+              "version": "kaizen-rules-1.0",
+              "source": "Проект правил ЛР12, п. 1 и 4; отчёт ЛР2, с. 3 и 5 (роль эксперта и план проверки)",
+              "rule": "При недостаточности сведений не назначать итоговый класс и направить на ручную проверку; при достаточности допустить экспертное действие.",
+              "reason": "Модель недоступна"
+            },
+            "route": "manual_review",
+            "final_class": null,
+            "actions": [
+              {
+                "id": 1,
+                "action": "review",
+                "reason": "synthetic review",
+                "result_class": null,
+                "status": "pending_review",
+                "recipient_role": "conditional reviewer",
+                "next_step": "review synthetic case",
+                "actor_role": "условный эксперт",
+                "type": "simulation",
+                "model_updated": false,
+                "previous_id": null,
+                "timestamp_utc": "2026-12-05T02:26:14.137120+00:00"
+              }
+            ]
+          },
+          "stdout_text": null,
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    }
+  },
+  "passed": true
+}
